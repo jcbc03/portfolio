@@ -266,6 +266,7 @@ const CLIENT_SITES = [
   { client:"Eneva", desc:"Atuação de cerca de 2 semanas no Maranhão (Complexo Parnaíba)", via:"Device Corporation", when:"Consultor técnico PJ",
     pin:{ id:"eneva", short:"Eneva · Maranhão", sub:"via Device", city:"Complexo Parnaíba · Santo Antônio dos Lopes, MA", lat:-4.87, lon:-44.36, zoom:"far", tour:true,
           eyebrow:"Energia · via Device Corporation", title:"Eneva · Maranhão (via Device Corporation)", tags:["Energia","Device Corporation"] } },
+  { client:"Coca-Cola FEMSA — fábrica de Porto Alegre", desc:"Projeto de automação completo de uma linha de envase de latas após a enchente de 2024", via:"JC Automação (empresa própria)", when:"2024", pin:"poa", first:true },
   { client:"GM", desc:"Planta de São Caetano do Sul", via:"MIRS Montagem Industrial Petroquímica", when:"nov/2018 — jul/2019",
     pin:{ id:"gm-scs", short:"GM · São Caetano do Sul", sub:"via MIRS", city:"São Caetano do Sul, SP", lat:-23.62, lon:-46.56, zoom:"poa", tour:true,
           eyebrow:"Automotivo · via MIRS", title:"GM · São Caetano do Sul (via MIRS)", tags:["Automotivo","GM"] } },
@@ -285,7 +286,7 @@ const PINS = [
     eyebrow:"Base · Gravataí, RS", title:"Gravataí — complexo GM, empresa própria e mais",
     blocks:[
       { h:"NR Safety Engenharia", role:"Projetista Elétrico Pleno", meta:"jul/2024 — ago/2024", li:["Projetos de adequação NR-12: projetos de segurança, diagramas elétricos e desenhos técnicos"]},
-      { h:"JC Automação (empresa própria)", meta:"~jul/2021 — jul/2024", li:["Empresa própria sediada em Gravataí","Projeto de célula robótica KUKA na Arosuco/Ambev, em Manaus (2023)"]},
+      { h:"JC Automação (empresa própria)", meta:"~jul/2021 — jul/2024", li:["Empresa própria sediada em Gravataí","Projeto de célula robótica KUKA na Arosuco/Ambev, em Manaus (2023)","Coca-Cola FEMSA Porto Alegre (2024): projeto de automação completo de uma linha de envase de latas após a enchente de 2024"]},
       { h:"Gestamp", role:"Eletricista de Manutenção I", meta:"ago/2019 — abr/2022", li:["Complexo automotivo da GM em Gravataí"]},
       { h:"MIRS Montagem Industrial Petroquímica", role:"Eletricista de Manutenção Industrial", meta:"nov/2018 — jul/2019", li:["Serviços para a GM","Transferência para a Joaquim Alessi (mesmo grupo) em jun/2019"]},
       { h:"José Carlos da Luz Gonçalves", role:"Técnico de Manutenção Eletrônica", meta:"jan/2017 — mar/2018", li:[]},
@@ -293,13 +294,13 @@ const PINS = [
       { h:"Perto S.A. Periféricos para Automação", role:"Técnico de Manutenção Eletrônica", meta:"nov/2011 — fev/2012", li:[]}],
     tags:["Automotivo","GM","NR-12","Empresa própria"] },
   { id:"poa", short:"Porto Alegre", city:"Porto Alegre, RS", sub:"4 empresas", lat:-30.03, lon:-51.23, zoom:"poa", tour:true,
-    eyebrow:"Porto Alegre, RS · 2010–2023", title:"Porto Alegre — do aprendiz à automação",
+    eyebrow:"Porto Alegre, RS · 2010–2024", title:"Porto Alegre — do aprendiz à automação",
     blocks:[
       { h:"Serrano Automação", role:"Téc. em Controle e Automação Pleno I", meta:"mai/2023 — dez/2023", li:[]},
       { h:"Support Consultoria Empresarial", role:"Técnico de Manutenção Eletrônica", meta:"dez/2013 — jul/2014", li:[]},
       { h:"NET Serviços de Comunicação", role:"Técnico de Comunicação de Dados", meta:"set/2013 — nov/2013", li:[]},
       { h:"Empresa Mineradora Charrua", role:"Aprendiz — Mecânico de Manutenção de Máquinas", meta:"ago/2010 — jul/2011", li:["Início da carreira"]}],
-    tags:["Automação","Eletrônica","Telecom"] },
+    tags:["Automação","Studio 5000","Envase","Eletrônica","Telecom"] },
   { id:"alvorada", short:"Digitel", city:"Alvorada, RS", lat:-29.99, lon:-51.08, zoom:"poa",
     eyebrow:"Indústria eletrônica · 2012–2013", title:"Digitel S.A. Indústria Eletrônica",
     blocks:[{ h:"Técnico de Manutenção Eletrônica", meta:"out/2012 — jan/2013", li:[]}],
@@ -348,7 +349,7 @@ CLIENT_SITES.forEach(cs => {
   if (!p) return;
   const blk = { h:cs.client, role:`Cliente via ${cs.via}`, meta:cs.when, li: cs.desc ? [cs.desc] : [], client:true };
   let at = p.blocks.findIndex(b => b.h === cs.via);
-  if (at >= 0){ while (p.blocks[at+1]?.client) at++; p.blocks.splice(at+1, 0, blk); } else p.blocks.push(blk);
+  if (at >= 0){ while (p.blocks[at+1]?.client) at++; p.blocks.splice(at+1, 0, blk); } else if (cs.first) p.blocks.unshift(blk); else p.blocks.push(blk);
 });
 const PIN = Object.fromEntries(PINS.map((p,i)=>[p.id,i]));
 const OFFMAP = [
@@ -358,6 +359,7 @@ const TIMELINE = [
   { k:202610, per:"out/2026 — atual", co:"Unique Rubber Technologies", role:"Técnico em Automação II", loc:"São Leopoldo, RS", pin:"unique", cur:true },
   { k:202604, per:"abr/2026 — set/2026", co:"Elera Renováveis", role:"Técnico Sr Mantenedor", loc:"Usinas Rio das Antas, RS", pin:"elera" },
   { k:202407, per:"jul/2024 — ago/2024", co:"NR Safety Engenharia", role:"Projetista Elétrico Pleno", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:202405, per:"2024 · após a enchente de maio", co:"Coca-Cola FEMSA (via JC Automação)", role:"Projeto de automação completo de uma linha de envase de latas", loc:"Porto Alegre, RS", pin:"poa" },
   { k:202403, per:"mar/2024 — jul/2024", co:"Greenplac", role:"Técnico de Automação II", loc:"Água Clara, MS", pin:"greenplac" },
   { k:202305, per:"mai/2023 — dez/2023", co:"Serrano Automação", role:"Téc. em Controle e Automação Pleno I", loc:"Porto Alegre, RS", pin:"poa" },
   { k:202301, per:"2023", co:"Arosuco / Ambev (via JC Automação)", role:"Projeto de célula robótica KUKA", loc:"Manaus, AM", pin:"manaus" },
