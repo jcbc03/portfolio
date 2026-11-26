@@ -78,6 +78,27 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;alig
 .item .d{font-size:12.5px;color:var(--muted);margin-top:4px}
 .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,184,107,.4);color:var(--accent-2);margin-left:6px;vertical-align:1px}
 .sec{padding:14px 12px 6px}
+.tlwrap{position:relative;padding:2px 0 8px}
+.tlwrap::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,rgba(142,240,210,.45),rgba(255,255,255,.08))}
+.tl-year{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);padding:12px 12px 4px 38px}
+.tl{position:relative;display:flex;gap:12px;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:8px 10px 8px 16px;cursor:pointer;transition:.18s}
+.tl:hover{background:rgba(255,255,255,.045);border-color:var(--stroke)}
+.tl.active{background:rgba(142,240,210,.07);border-color:rgba(142,240,210,.28)}
+.tl-dot{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none;background:#0b0d10;border:2px solid var(--accent);position:relative;z-index:1}
+.tl-dot.cur{border-color:var(--accent-2);background:var(--accent-2)}
+.tl-dot.off{border-color:var(--dim)}
+.tl-per{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:1px}
+.tl .t{font-weight:500;font-size:13.5px}
+.tl .d{font-size:12.5px;color:#cfd3d9;margin-top:1px}
+.tl .s{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:2px}
+#card .blk.client{padding-left:12px;border-left:2px solid rgba(142,240,210,.35);margin-left:2px}
+#card .blk.client h4{font-size:13.5px}
+.blk .role{font-size:13px;color:#cfd3d9;margin:-1px 0 2px}
+.hkchip{cursor:pointer;font:inherit;font-size:12px;color:#d7dbe0}
+.hkchip:hover,.hkchip.active{border-color:rgba(159,220,107,.5);background:rgba(159,220,107,.12)}
+.pl.hk i{background:#9fdc6b}
+.pl.cl{border-color:rgba(142,240,210,.4);background:rgba(16,22,22,.6)}
+.pl.cl b{font-family:var(--mono);font-size:10.5px;font-weight:500;color:#0b0d10;background:var(--accent);border-radius:999px;padding:1px 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 8px}
 .chip{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:#d7dbe0}
 .cert{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px dashed rgba(255,255,255,.07)}
@@ -117,7 +138,8 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;alig
 /* KPIs */
 #kpis{position:fixed;z-index:14;left:378px;right:14px;bottom:calc(14px + var(--safe-b));display:flex;gap:10px;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
 #kpis::-webkit-scrollbar{display:none}
-.kpi{flex:0 0 auto;min-width:150px;padding:13px 16px}
+.kpi{flex:1 1 0;min-width:118px;max-width:190px;padding:12px 14px}
+.kpi .l{line-height:1.3}
 .kpi .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
 .kpi .v small{font-size:13px;color:var(--muted);font-weight:400;margin-left:3px;letter-spacing:0}
 .kpi .l{font-size:12px;color:var(--muted);margin-top:3px}
@@ -155,7 +177,7 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;alig
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:1 0 auto;padding:7px 10px;font-size:12.5px}
   #kpis{left:0;right:0;top:var(--hdr,120px);bottom:auto;justify-content:flex-start;padding:0 8px;gap:8px}
-  .kpi{min-width:0;padding:9px 12px;border-radius:14px}
+  .kpi{flex:0 0 auto;min-width:0;max-width:none;padding:9px 12px;border-radius:14px}
   .kpi .v{font-size:19px}
   .kpi .l{font-size:11px}
   .kpi .e{display:none}
@@ -171,6 +193,7 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;alig
   #hint{bottom:auto;top:calc(var(--hdr,120px) + 70px)}
   .pl{font-size:11.5px;padding:4px 9px 4px 7px}
   .pl em{display:none}
+  .pl.hk em{display:inline}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -194,6 +217,7 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:20;display:flex;alig
   </div>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="exp" aria-selected="true">Experiência</button>
+    <button class="tab" role="tab" data-tab="time" aria-selected="false">Linha do tempo</button>
     <button class="tab" role="tab" data-tab="comp" aria-selected="false">Competências</button>
     <button class="tab" role="tab" data-tab="cert" aria-selected="false">Certificações</button>
     <button class="tab" role="tab" data-tab="cont" aria-selected="false">Contato</button>
@@ -228,47 +252,144 @@ import * as THREE from "three";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 
-/* ---------------- Dados (apenas fatos informados) ---------------- */
+/* ---------------- Dados (apenas fatos informados) ----------------
+   Para acrescentar um cliente/obra: adicione uma linha em CLIENT_SITES.
+   - pin: id de um pino existente ("poa", "gravatai", ...) OU um objeto {id, short, city, lat, lon} para criar um pino novo.
+   - via: empresa pela qual o trabalho foi feito (o bloco aparece logo abaixo dela no card, se ela existir naquele pino). */
+const CLIENT_SITES = [
+  { client:"Innova", desc:"Petroquímica · Polo Petroquímico de Triunfo", via:"Serrano Automação", when:"2023",
+    pin:{ id:"triunfo", short:"Polo de Triunfo", sub:"Innova · Braskem", city:"Polo Petroquímico de Triunfo, RS", lat:-29.85, lon:-51.37, zoom:"near", tour:true,
+          eyebrow:"Petroquímica · 2023 · via Serrano Automação", title:"Polo Petroquímico de Triunfo", tags:["Petroquímica","Serrano Automação"] } },
+  { client:"Braskem", desc:"Polo Petroquímico de Triunfo", via:"Serrano Automação", when:"2023", pin:"triunfo" },
+  { client:"Pirelli", desc:"Planta de Gravataí", via:"Serrano Automação", when:"2023", pin:"gravatai" },
+  { client:"Memphis S.A. (sabonete Senador)", desc:"Migração de sistema RSLogix 500 para Studio 5000 (Rockwell)", via:"Serrano Automação", when:"2023", pin:"poa" },
+  { client:"Eneva", desc:"Atuação de cerca de 2 semanas no Maranhão (Complexo Parnaíba)", via:"Device Corporation", when:"Consultor técnico PJ",
+    pin:{ id:"eneva", short:"Eneva · Maranhão", sub:"via Device", city:"Complexo Parnaíba · Santo Antônio dos Lopes, MA", lat:-4.87, lon:-44.36, zoom:"far", tour:true,
+          eyebrow:"Energia · via Device Corporation", title:"Eneva · Maranhão (via Device Corporation)", tags:["Energia","Device Corporation"] } },
+  { client:"GM", desc:"Planta de São Caetano do Sul", via:"MIRS Montagem Industrial Petroquímica", when:"nov/2018 — jul/2019",
+    pin:{ id:"gm-scs", short:"GM · São Caetano do Sul", sub:"via MIRS", city:"São Caetano do Sul, SP", lat:-23.62, lon:-46.56, zoom:"poa", tour:true,
+          eyebrow:"Automotivo · via MIRS", title:"GM · São Caetano do Sul (via MIRS)", tags:["Automotivo","GM"] } },
+];
 const PINS = [
-  { id:"unique", short:"Unique Rubber", city:"São Leopoldo, RS", lat:-29.76, lon:-51.15, current:true,
-    eyebrow:"Atual · desde nov/2026", title:"Unique Rubber",
-    blocks:[{ h:"Técnico de Automação Industrial", meta:"nov/2026 — atual",
+  { id:"unique", short:"Unique Rubber", city:"São Leopoldo, RS", lat:-29.76, lon:-51.15, current:true, zoom:"poa", tour:true,
+    eyebrow:"Atual · desde out/2026", title:"Unique Rubber Technologies",
+    blocks:[{ h:"Técnico em Automação II", meta:"out/2026 — atual",
       li:["Manutenção corretiva e preventiva","Diagnóstico de lógica de CLP","Migração de sistemas legados para TIA Portal","Inversores de frequência e servo drives","IHMs Siemens e Weintek · Elipse SCADA","Calandra e Banbury"]}],
-    tags:["TIA Portal","Siemens","Weintek","Elipse SCADA","Servo drives"], zoom:"near" },
-  { id:"elera", short:"Elera", city:"Usinas Rio das Antas, RS", sub:"Rio das Antas, RS", lat:-29.0, lon:-51.6,
-    eyebrow:"Energia · 2026", title:"Elera — Usinas hidrelétricas Rio das Antas",
-    blocks:[{ h:"Automação, controle e proteção", meta:"2026",
+    tags:["TIA Portal","Siemens","Weintek","Elipse SCADA","Servo drives"] },
+  { id:"elera", short:"Elera", city:"Usinas Rio das Antas, RS", sub:"Rio das Antas, RS", lat:-29.0, lon:-51.6, zoom:"near", tour:true,
+    eyebrow:"Energia · abr–set/2026", title:"Elera Renováveis — Usinas Rio das Antas",
+    blocks:[{ h:"Técnico Sr Mantenedor", meta:"abr/2026 — set/2026",
       li:["Manutenção e melhoria de sistemas de automação, controle e proteção","CLPs Altus e Fanuc","Elipse SCADA"]}],
-    tags:["Altus","Fanuc","Elipse SCADA","Hidrelétricas"], zoom:"near" },
-  { id:"gravatai", short:"Gravataí", city:"Gestamp · MIRS · JC Automação", sub:"Gestamp · MIRS", lat:-29.94, lon:-50.99,
-    eyebrow:"Base · Gravataí, RS", title:"Gravataí — complexo GM e JC Automação",
+    tags:["Altus","Fanuc","Elipse SCADA","Hidrelétricas"] },
+  { id:"gravatai", short:"Gravataí", city:"Gravataí, RS", sub:"7 empresas", lat:-29.94, lon:-50.99, zoom:"poa", tour:true, home:true,
+    eyebrow:"Base · Gravataí, RS", title:"Gravataí — complexo GM, empresa própria e mais",
     blocks:[
-      { h:"Gestamp", meta:"Complexo GM · Gravataí", li:["Atuação na planta da Gestamp no complexo automotivo da GM"]},
-      { h:"MIRS", meta:"Serviços para a GM · Gravataí", li:["Serviços de automação prestados à GM"]},
-      { h:"JC Automação (empresa própria)", meta:"~jul/2021 — jul/2024", li:["Empresa própria sediada em Gravataí","Projeto de célula robótica KUKA na Arosuco/Ambev, em Manaus (2023)"]}],
-    tags:["Automotivo","GM","Empresa própria"], zoom:"near" },
-  { id:"manaus", short:"Arosuco / Ambev", city:"Manaus, AM", lat:-3.12, lon:-60.02,
+      { h:"NR Safety Engenharia", role:"Projetista Elétrico Pleno", meta:"jul/2024 — ago/2024", li:["Projetos de adequação NR-12: projetos de segurança, diagramas elétricos e desenhos técnicos"]},
+      { h:"JC Automação (empresa própria)", meta:"~jul/2021 — jul/2024", li:["Empresa própria sediada em Gravataí","Projeto de célula robótica KUKA na Arosuco/Ambev, em Manaus (2023)"]},
+      { h:"Gestamp", role:"Eletricista de Manutenção I", meta:"ago/2019 — abr/2022", li:["Complexo automotivo da GM em Gravataí"]},
+      { h:"MIRS Montagem Industrial Petroquímica", role:"Eletricista de Manutenção Industrial", meta:"nov/2018 — jul/2019", li:["Serviços para a GM","Transferência para a Joaquim Alessi (mesmo grupo) em jun/2019"]},
+      { h:"José Carlos da Luz Gonçalves", role:"Técnico de Manutenção Eletrônica", meta:"jan/2017 — mar/2018", li:[]},
+      { h:"Tecmold Indústria e Comércio", role:"Eletricista de Instalações", meta:"mar/2013 — jun/2013 · set/2014 — set/2015", li:[]},
+      { h:"Perto S.A. Periféricos para Automação", role:"Técnico de Manutenção Eletrônica", meta:"nov/2011 — fev/2012", li:[]}],
+    tags:["Automotivo","GM","NR-12","Empresa própria"] },
+  { id:"poa", short:"Porto Alegre", city:"Porto Alegre, RS", sub:"4 empresas", lat:-30.03, lon:-51.23, zoom:"poa", tour:true,
+    eyebrow:"Porto Alegre, RS · 2010–2023", title:"Porto Alegre — do aprendiz à automação",
+    blocks:[
+      { h:"Serrano Automação", role:"Téc. em Controle e Automação Pleno I", meta:"mai/2023 — dez/2023", li:[]},
+      { h:"Support Consultoria Empresarial", role:"Técnico de Manutenção Eletrônica", meta:"dez/2013 — jul/2014", li:[]},
+      { h:"NET Serviços de Comunicação", role:"Técnico de Comunicação de Dados", meta:"set/2013 — nov/2013", li:[]},
+      { h:"Empresa Mineradora Charrua", role:"Aprendiz — Mecânico de Manutenção de Máquinas", meta:"ago/2010 — jul/2011", li:["Início da carreira"]}],
+    tags:["Automação","Eletrônica","Telecom"] },
+  { id:"alvorada", short:"Digitel", city:"Alvorada, RS", lat:-29.99, lon:-51.08, zoom:"poa",
+    eyebrow:"Indústria eletrônica · 2012–2013", title:"Digitel S.A. Indústria Eletrônica",
+    blocks:[{ h:"Técnico de Manutenção Eletrônica", meta:"out/2012 — jan/2013", li:[]}],
+    tags:["Eletrônica"] },
+  { id:"manaus", short:"Arosuco / Ambev", city:"Manaus, AM", lat:-3.12, lon:-60.02, zoom:"far", tour:true,
     eyebrow:"Projeto · 2023 · via JC Automação", title:"Arosuco / Ambev — Célula robótica KUKA",
     blocks:[{ h:"Projeto de célula robótica KUKA", meta:"2023",
       li:["Visão de máquina Keyence","Melhoria de tempo de ciclo","Acompanhamento de OEE e alarmes"]}],
-    tags:["KUKA","Keyence","OEE","Robótica"], zoom:"far" },
-  { id:"guamare", short:"Terminal de Guamaré", city:"Guamaré, RN", lat:-5.11, lon:-36.32,
+    tags:["KUKA","Keyence","OEE","Robótica"] },
+  { id:"guamare", short:"Terminal de Guamaré", city:"Guamaré, RN", lat:-5.11, lon:-36.32, zoom:"far", tour:true,
     eyebrow:"Consultor técnico PJ · Device Corporation", title:"Terminal Aquaviário de Guamaré",
     blocks:[{ h:"Óleo e gás", meta:"via Device Corporation",
-      li:["Consultoria técnica em terminal aquaviário do setor de óleo e gás"]}],
-    tags:["Óleo e gás","Consultoria"], zoom:"far" },
-  { id:"greenplac", short:"Greenplac", city:"Água Clara, MS", lat:-20.45, lon:-52.88,
-    eyebrow:"Indústria · ~2024", title:"Greenplac",
-    blocks:[{ h:"CLPs Siemens e SCADA", meta:"~2024",
-      li:["CLPs Siemens antigos no Simatic Manager (Step 7)","CLPs novos no TIA Portal","SCADA WinCC"]}],
-    tags:["Step 7","TIA Portal","WinCC"], zoom:"far" },
+      li:["Consultoria técnica em terminal aquaviário do setor de óleo e gás"]},
+      { h:"Também via Device Corporation", meta:"outras atuações", li:["Eneva — cerca de 2 semanas no Maranhão (Complexo Parnaíba; pino próprio no mapa)","Heineken — todas as cervejarias do Brasil (pinos verdes no mapa)"]}],
+    tags:["Óleo e gás","Consultoria"] },
+  { id:"greenplac", short:"Greenplac", city:"Água Clara, MS", lat:-20.45, lon:-52.88, zoom:"far", tour:true,
+    eyebrow:"Indústria · mar–jul/2024", title:"Greenplac",
+    blocks:[{ h:"Técnico de Automação II", meta:"mar/2024 — jul/2024",
+      li:["CLPs Siemens antigos no Simatic Manager (Step 7)","CLPs novos no TIA Portal","SCADA WinCC","Autorização NR-10 para instalações elétricas"]}],
+    tags:["Step 7","TIA Portal","WinCC","NR-10"] },
+  { id:"goiania", short:"New Line", city:"Goiânia, GO", lat:-16.68, lon:-49.25, zoom:"far", tour:true,
+    eyebrow:"Segurança eletrônica · 2015–2016", title:"New Line Sistemas de Segurança",
+    blocks:[{ h:"Instalador de Sistemas Eletroeletrônicos de Segurança", meta:"nov/2015 — jun/2016", li:[]}],
+    tags:["Segurança eletrônica"] },
+  { id:"sp", short:"São Paulo", city:"São Paulo, SP", sub:"Teltex · Starlix", lat:-23.55, lon:-46.63, zoom:"poa", tour:true,
+    eyebrow:"São Paulo, SP · 2013–2014", title:"São Paulo — Teltex e Starlix",
+    blocks:[
+      { h:"Teltex Tecnologia", role:"Instalador de Sistemas Eletroeletrônicos", meta:"ago/2014", li:[]},
+      { h:"Starlix Consultoria", role:"Técnico de Manutenção Eletrônica", meta:"jul/2013 — set/2013", li:[]}],
+    tags:["Eletrônica"] },
 ];
+const HEINEKEN = [['jacarei', 'Jacareí', 'SP', -23.3, -45.97, true], ['araraquara', 'Araraquara', 'SP', -21.79, -48.18, false], ['itu', 'Itu', 'SP', -23.26, -47.3, false], ['campos', 'Campos do Jordão', 'SP', -22.74, -45.59, false], ['passos', 'Passos', 'MG', -20.72, -46.61, false], ['pontagrossa', 'Ponta Grossa', 'PR', -25.09, -50.16, false], ['blumenau', 'Blumenau', 'SC', -26.92, -49.07, false], ['igrejinha', 'Igrejinha', 'RS', -29.57, -50.79, false], ['alexania', 'Alexânia', 'GO', -16.08, -48.51, false], ['alagoinhas', 'Alagoinhas', 'BA', -12.14, -38.42, false], ['igarassu', 'Igarassu', 'PE', -7.83, -34.91, false], ['pacatuba', 'Pacatuba', 'CE', -3.98, -38.62, false], ['caxias', 'Caxias', 'MA', -4.86, -43.36, false], ['benevides', 'Benevides', 'PA', -1.36, -48.24, false]];
+HEINEKEN.forEach(([id, city, uf, lat, lon, tour]) => PINS.push({
+  id:"hk-"+id, short:"Heineken", city:`${city}, ${uf}`, sub:city, lat, lon, zoom: uf==="SP"||uf==="RS" ? "near" : "far", hk:true, tour,
+  eyebrow:"Consultor técnico PJ · Device Corporation", title:`Heineken — Cervejaria de ${city}`,
+  blocks:[{ h:"Heineken via Device Corporation", role:"Consultor técnico PJ", meta:"Atuação de 2 semanas a 1 mês em cada unidade",
+    li:["Automação do sistema SIP","Amstel — fases 1 e 2","Melhorias de processo",`Uma das ${HEINEKEN.length} cervejarias do Grupo HEINEKEN no Brasil em que atuou`]}],
+  tags:["SIP","Amstel","Indústria de bebidas"] }));
+// aplica CLIENT_SITES nos pinos
+CLIENT_SITES.forEach(cs => {
+  let p;
+  if (typeof cs.pin === "object"){
+    p = PINS.find(x => x.id === cs.pin.id);
+    if (!p){ p = { blocks:[], ...cs.pin }; PINS.splice(PINS.findIndex(x => x.hk), 0, p); }
+  } else p = PINS.find(x => x.id === cs.pin);
+  if (!p) return;
+  const blk = { h:cs.client, role:`Cliente via ${cs.via}`, meta:cs.when, li: cs.desc ? [cs.desc] : [], client:true };
+  let at = p.blocks.findIndex(b => b.h === cs.via);
+  if (at >= 0){ while (p.blocks[at+1]?.client) at++; p.blocks.splice(at+1, 0, blk); } else p.blocks.push(blk);
+});
+const PIN = Object.fromEntries(PINS.map((p,i)=>[p.id,i]));
 const OFFMAP = [
-  { t:"Heineken · via Device Corporation", s:"Consultor técnico PJ · indústria de bebidas", d:"Sistema SIP, Amstel fases 1 e 2 e melhorias de processo." },
-  { t:"NR Safety", s:"Projetista de adequação NR-12", d:"Projetos de segurança, diagramas elétricos e desenhos técnicos." },
+];
+// Linha do tempo (mais recente primeiro). y = ano de início; k = chave de ordenação AAAAMM
+const TIMELINE = [
+  { k:202610, per:"out/2026 — atual", co:"Unique Rubber Technologies", role:"Técnico em Automação II", loc:"São Leopoldo, RS", pin:"unique", cur:true },
+  { k:202604, per:"abr/2026 — set/2026", co:"Elera Renováveis", role:"Técnico Sr Mantenedor", loc:"Usinas Rio das Antas, RS", pin:"elera" },
+  { k:202407, per:"jul/2024 — ago/2024", co:"NR Safety Engenharia", role:"Projetista Elétrico Pleno", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:202403, per:"mar/2024 — jul/2024", co:"Greenplac", role:"Técnico de Automação II", loc:"Água Clara, MS", pin:"greenplac" },
+  { k:202305, per:"mai/2023 — dez/2023", co:"Serrano Automação", role:"Téc. em Controle e Automação Pleno I", loc:"Porto Alegre, RS", pin:"poa" },
+  { k:202301, per:"2023", co:"Arosuco / Ambev (via JC Automação)", role:"Projeto de célula robótica KUKA", loc:"Manaus, AM", pin:"manaus" },
+  { k:202107, per:"~jul/2021 — jul/2024", co:"JC Automação (empresa própria)", role:"Automação industrial", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:201908, per:"ago/2019 — abr/2022", co:"Gestamp", role:"Eletricista de Manutenção I", loc:"Gravataí, RS (complexo GM)", pin:"gravatai" },
+  { k:201811, per:"nov/2018 — jul/2019", co:"MIRS Montagem Industrial Petroquímica", role:"Eletricista de Manutenção Industrial", loc:"Gravataí, RS e GM São Caetano do Sul, SP · Joaquim Alessi a partir de jun/2019", pin:"gravatai" },
+  { k:201701, per:"jan/2017 — mar/2018", co:"José Carlos da Luz Gonçalves", role:"Técnico de Manutenção Eletrônica", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:201511, per:"nov/2015 — jun/2016", co:"New Line Sistemas de Segurança", role:"Instalador de Sistemas Eletroeletrônicos de Segurança", loc:"Goiânia, GO", pin:"goiania" },
+  { k:201409, per:"set/2014 — set/2015", co:"Tecmold Indústria e Comércio", role:"Eletricista de Instalações", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:201408, per:"ago/2014", co:"Teltex Tecnologia", role:"Instalador de Sistemas Eletroeletrônicos", loc:"São Paulo, SP", pin:"sp" },
+  { k:201312, per:"dez/2013 — jul/2014", co:"Support Consultoria Empresarial", role:"Técnico de Manutenção Eletrônica", loc:"Porto Alegre, RS", pin:"poa" },
+  { k:201309, per:"set/2013 — nov/2013", co:"NET Serviços de Comunicação", role:"Técnico de Comunicação de Dados", loc:"Porto Alegre, RS", pin:"poa" },
+  { k:201307, per:"jul/2013 — set/2013", co:"Starlix Consultoria", role:"Técnico de Manutenção Eletrônica", loc:"São Paulo, SP", pin:"sp" },
+  { k:201303, per:"mar/2013 — jun/2013", co:"Tecmold Indústria e Comércio", role:"Eletricista de Instalações", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:201210, per:"out/2012 — jan/2013", co:"Digitel S.A. Indústria Eletrônica", role:"Técnico de Manutenção Eletrônica", loc:"Alvorada, RS", pin:"alvorada" },
+  { k:201111, per:"nov/2011 — fev/2012", co:"Perto S.A. Periféricos para Automação", role:"Técnico de Manutenção Eletrônica", loc:"Gravataí, RS", pin:"gravatai" },
+  { k:201008, per:"ago/2010 — jul/2011", co:"Empresa Mineradora Charrua", role:"Aprendiz — Mecânico de Manutenção de Máquinas", loc:"Porto Alegre, RS · início da carreira", pin:"poa" },
+].sort((a,b)=>b.k-a.k);
+const UNDATED = [
+  { co:"Heineken · via Device Corporation", role:"Consultor técnico PJ — todas as cervejarias do Brasil", loc:"SIP, Amstel fases 1 e 2, melhorias de processo · 2 semanas a 1 mês por unidade", pin:"hk-jacarei" },
+  { co:"Terminal Aquaviário de Guamaré · via Device Corporation", role:"Consultor técnico PJ — óleo e gás", loc:"Guamaré, RN", pin:"guamare" },
+  { co:"Eneva · via Device Corporation", role:"Consultor técnico PJ — energia", loc:"Maranhão (Complexo Parnaíba) · cerca de 2 semanas", pin:"eneva" },
+];
+// Agrupamento de rótulos quando o zoom está aberto
+const CLUSTERS = [
+  { id:"rs", name:"Rio Grande do Sul", members:["unique","elera","gravatai","poa","alvorada","hk-igrejinha","triunfo"], showAbove:1.62, zoomTo:1.42 },
+  { id:"spst", name:"Estado de São Paulo", members:["sp","gm-scs","hk-itu","hk-jacarei","hk-campos"], showAbove:1.75, zoomTo:1.5 },
+  { id:"gsp", name:"Grande São Paulo", members:["sp","gm-scs"], showAbove:1.16, zoomTo:1.075 },
+  { id:"gpoa", name:"Grande Porto Alegre", members:["unique","gravatai","poa","alvorada"], showAbove:1.16, zoomTo:1.075 },
 ];
 const SKILLS = [
-  ["CLP", ["Siemens (Step 7 / TIA Portal)","Allen-Bradley","Altus","Fanuc"]],
+  ["CLP", ["Siemens (Step 7 / TIA Portal)","Allen-Bradley / Rockwell","RSLogix 500 → Studio 5000","Altus","Fanuc"]],
   ["IHM e SCADA", ["Elipse SCADA","WinCC","IHMs Siemens","IHMs Weintek"]],
   ["Acionamentos", ["Inversores de frequência","Servo drives"]],
   ["Robótica e visão", ["KUKA (maior experiência)","Yaskawa","Visão de máquina Keyence"]],
@@ -287,9 +408,11 @@ const CERTS = [
   ["Automação Industrial","LearnCafe","2012"],
   ["Técnico em Eletrônica","SENAI","2010–2011"],
 ];
-const STATES = new Set(PINS.map(p => p.city.match(/, ([A-Z]{2})$/)?.[1] || "RS"));
+const STATES = new Set(PINS.map(p => p.city.match(/, ([A-Z]{2})$/)?.[1]).filter(Boolean));
 const KPIS = [
-  { e:"Trajetória", v:`${PINS.length}`, u:"locais", l:"no mapa, em "+STATES.size+" estados" },
+  { e:"Carreira", v:"16", u:"anos", l:"na área técnica, desde 2010" },
+  { e:"Trajetória", v:`${PINS.length}`, u:"locais", l:`no mapa, em ${STATES.size} estados` },
+  { e:"Heineken", v:`${HEINEKEN.length}`, u:"cervejarias", l:"via Device Corporation" },
   { e:"Preditiva", v:"~6", u:"anos", l:"em manutenção preditiva" },
   { e:"Processo", v:"~3", u:"anos", l:"em indústria de processo" },
   { e:"Formação", v:`${CERTS.length}`, u:"certificações", l:"NRs, TIA Portal e mais" },
@@ -312,9 +435,19 @@ $("#kpis").innerHTML = KPIS.map(k => `<div class="kpi glass"><div class="e">${k.
 
 const TABS = {
   exp:{ eye:"Trajetória", title:"Experiência", html:() =>
-    PINS.map((p,i)=>`<button class="item" data-pin="${i}"><span class="bullet ${p.current?"cur":""}"></span><span><div class="t">${esc(p.short)}${p.current?'<span class="badge">atual</span>':""}</div><div class="s">${esc(p.city)}</div><div class="d">${esc(p.blocks[0].h)}</div></span></button>`).join("")
-    + `<div class="sec eyebrow">Sem local no mapa</div>`
+    PINS.map((p,i)=> p.hk ? "" : `<button class="item" data-pin="${i}"><span class="bullet ${p.current?"cur":""}"></span><span><div class="t">${esc(p.short)}${p.current?'<span class="badge">atual</span>':""}</div><div class="s">${esc(p.city)}</div><div class="d">${esc(p.blocks.length>1 ? p.blocks.map(b=>b.h).join(" · ") : p.blocks[0].h)}</div></span></button>`).join("")
+    + `<div class="sec eyebrow">Heineken · via Device Corporation · ${HEINEKEN.length} cervejarias</div><div class="d" style="padding:0 12px 6px;color:var(--muted);font-size:12.5px">Consultor técnico PJ: sistema SIP, Amstel fases 1 e 2 e melhorias de processo — atuação de 2 semanas a 1 mês em cada unidade.</div><div class="chips">${PINS.map((p,i)=>p.hk?`<button class="chip hkchip" data-pin="${i}">${esc(p.city)}</button>`:"").join("")}</div>`
+    + (OFFMAP.length ? `<div class="sec eyebrow">Sem local no mapa</div>` : "")
     + OFFMAP.map(o=>`<div class="item" style="cursor:default"><span class="bullet off"></span><span><div class="t">${esc(o.t)}</div><div class="s">${esc(o.s)}</div><div class="d">${esc(o.d)}</div></span></div>`).join("") },
+  time:{ eye:"2010 → 2026", title:"Linha do tempo", html:() => {
+    let y = null, out = "";
+    for (const e of TIMELINE){
+      const yr = String(e.k).slice(0,4);
+      if (yr !== y){ y = yr; out += `<div class="tl-year">${yr}</div>`; }
+      out += `<button class="tl" data-pin="${PIN[e.pin]}"><span class="tl-dot ${e.cur?"cur":""}"></span><span><div class="tl-per">${esc(e.per)}</div><div class="t">${esc(e.co)}${e.cur?'<span class="badge">atual</span>':""}</div><div class="d">${esc(e.role)}</div><div class="s">${esc(e.loc)}</div>${(()=>{ const cl = CLIENT_SITES.filter(c => c.via === e.co).map(c => c.client); return cl.length ? `<div class="s" style="color:var(--muted)">Clientes: ${esc(cl.join(", "))}</div>` : ""; })()}</span></button>`;
+    }
+    out += `<div class="tl-year">Sem data</div>` + UNDATED.map(e => `<button class="tl" ${e.pin?`data-pin="${PIN[e.pin]}"`:'style="cursor:default"'}><span class="tl-dot off"></span><span><div class="t">${esc(e.co)}</div><div class="d">${esc(e.role)}</div><div class="s">${esc(e.loc)}</div></span></button>`).join("");
+    return `<div class="tlwrap">${out}</div>`; } },
   comp:{ eye:"Stack técnico", title:"Competências", html:() =>
     SKILLS.map(([g,arr])=>`<div class="sec eyebrow">${g}</div><div class="chips">${arr.map(a=>`<span class="chip">${esc(a)}</span>`).join("")}</div>`).join("") },
   cert:{ eye:`${CERTS.length} certificações`, title:"Certificações", html:() =>
@@ -412,7 +545,7 @@ const pinObjs = [];
 const pinGeo = new THREE.SphereGeometry(1, 20, 20);
 const ringGeo = new THREE.RingGeometry(0.75, 1, 48);
 PINS.forEach((p, i) => {
-  const col = new THREE.Color(p.current ? 0xffb86b : 0x8ef0d2);
+  const col = new THREE.Color(p.current ? 0xffb86b : p.hk ? 0x9fdc6b : 0x8ef0d2);
   const g = new THREE.Group();
   const pos = ll2v(p.lat, p.lon, 1.002);
   g.position.copy(pos);
@@ -430,10 +563,10 @@ PINS.forEach((p, i) => {
   pinObjs.push(g);
 });
 // Arcos a partir de Gravataí (base)
-const home = PINS.findIndex(p => p.id==="gravatai");
+const home = PINS.findIndex(p => p.home);
 const arcs = [];
 PINS.forEach((p, i) => {
-  if (i===home) return;
+  if (i===home || p.hk) return;
   const a = ll2v(PINS[home].lat, PINS[home].lon), b = ll2v(p.lat, p.lon);
   const ang = a.angleTo(b);
   const pts = [];
@@ -497,6 +630,27 @@ async function buildEarth(){
   });
   globe.add(new THREE.Points(g, dotMat));
   earth.dotMat = dotMat;
+  {
+    const st = 0.07, dp = [];
+    for (let lat = -33.8; lat <= -27.0; lat += st){
+      const n = Math.round((58-48.5)/st*Math.cos(lat*D2R));
+      for (let k=0;k<n;k++){
+        const lon = -58 + (k + (Math.round(lat/st)%2)*0.5)*(9.5/n);
+        const x = Math.min(W-1, Math.floor((lon+180)/360*W)), y = Math.min(H-1, Math.floor((90-lat)/180*H));
+        if (img[(y*W+x)*4] < 128) continue;
+        const v = ll2v(lat, lon, 1.0016); dp.push(v.x,v.y,v.z);
+      }
+    }
+    const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.Float32BufferAttribute(dp,3));
+    const m2 = new THREE.ShaderMaterial({
+      uniforms:{ size:{value:1}, pr:{value:renderer.getPixelRatio()}, wsize:{value:st*D2R*0.42}, maxs:{value:4.5}, op:{value:0} },
+      vertexShader:`uniform float size; uniform float pr; uniform float wsize; uniform float maxs; varying float vA;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vec3 n = normalize(normalMatrix*position); vA = smoothstep(0.0,0.45,dot(n,normalize(-mv.xyz)));
+          gl_PointSize = min(wsize*size/ -mv.z, maxs)*pr; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`uniform float op; varying float vA; void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(0.44,0.83,0.71, smoothstep(.5,.3,d)*vA*op*0.75); }`,
+      transparent:true, depthWrite:false });
+    const pts2 = new THREE.Points(g2, m2); globe.add(pts2); earth.detail = m2;
+  }
   // fronteiras
   const bm = mesh(topo, topo.objects.countries, (a,b) => a!==b);
   const seg = [];
@@ -517,7 +671,7 @@ const earth = {};
 
 /* ---------------- Câmera / estado ---------------- */
 
-function nearDist(p){ const mob = isMobile(); return PINS[p].zoom==="near" ? (mob?1.75:1.5) : (mob?2.5:2.05); }
+function nearDist(p){ const mob = isMobile(), z = PINS[p].zoom; return z==="poa" ? (mob?1.085:1.075) : z==="near" ? (mob?1.75:1.5) : (mob?2.5:2.05); }
 const view = { x:0, y:0 };
 function rectOf(el){ const r = el.getBoundingClientRect(); return r; }
 // área livre de UI onde o globo deve ficar centralizado
@@ -583,12 +737,12 @@ stage.addEventListener("pointermove", e => {
   pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
   if (pinch && pointers.size === 2){
     const [a,b] = [...pointers.values()]; const d = Math.hypot(a.x-b.x,a.y-b.y);
-    state.dist = THREE.MathUtils.clamp(pinch.dist * pinch.d / d, 1.25, defaultDist()*1.35); return;
+    state.dist = THREE.MathUtils.clamp(pinch.dist * pinch.d / d, 1.06, defaultDist()*1.35); return;
   }
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx)+Math.abs(dy);
-  const k = 0.0042 * (state.dist-0.9)/2.4;
+  const k = 0.0042 * Math.max(0.03, state.dist-0.985)/2.4;
   state.rotY += dx*k; state.rotX = THREE.MathUtils.clamp(state.rotX + dy*k, -1.3, 1.3);
   state.velY = dx*k; state.velX = dy*k;
 });
@@ -611,7 +765,7 @@ stage.addEventListener("pointerup", endPointer);
 stage.addEventListener("pointercancel", endPointer);
 stage.addEventListener("wheel", e => {
   e.preventDefault(); userInteracted(); state.fly = null;
-  state.dist = THREE.MathUtils.clamp(state.dist * (1 + e.deltaY*0.0012), 1.25, defaultDist()*1.35);
+  state.dist = THREE.MathUtils.clamp(state.dist * (1 + e.deltaY*0.0012), 1.06, defaultDist()*1.35);
 }, { passive:false });
 addEventListener("keydown", e => {
   if (e.key==="Escape") { stopTour(); closeCard(); }
@@ -623,12 +777,24 @@ document.addEventListener("pointerdown", e => { if (!e.target.closest("#tourBtn"
 /* ---------------- Rótulos HTML ---------------- */
 labelEls = PINS.map((p,i) => {
   const el = document.createElement("div");
-  el.className = "pl" + (p.current ? " cur" : "");
+  el.className = "pl" + (p.current ? " cur" : "") + (p.hk ? " hk" : "");
   el.innerHTML = `<i></i>${esc(p.short)} <em>${esc(p.sub||p.city)}</em>`;
   el.addEventListener("click", ev => { ev.stopPropagation(); stopTour(); select(i); });
   $("#labels").appendChild(el);
   return el;
 });
+
+const clusterEls = CLUSTERS.map(c => {
+  const idx = c.members.map(id => PIN[id]);
+  const lat = idx.reduce((a,i)=>a+PINS[i].lat,0)/idx.length, lon = idx.reduce((a,i)=>a+PINS[i].lon,0)/idx.length;
+  const el = document.createElement("div");
+  el.className = "pl cl hide";
+  el.innerHTML = `<i></i>${esc(c.name)} <b>${idx.length}</b>`;
+  el.addEventListener("click", ev => { ev.stopPropagation(); stopTour(); closeCardQuiet(); flyTo(lat*D2R, -lon*D2R, c.zoomTo, 1500); });
+  $("#labels").appendChild(el);
+  return { c, el, idx, pos: ll2v(lat, lon, 1.002) };
+});
+function closeCardQuiet(){ $("#card").classList.remove("show"); state.sel = -1; markActive(); if (isMobile()) $("#panel").classList.remove("min"); }
 
 /* ---------------- Seleção / voo ---------------- */
 const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
@@ -655,7 +821,7 @@ function openCard(i){
   $("#cEye").textContent = p.eyebrow;
   $("#cTitle").textContent = p.title;
   $("#cLoc").textContent = p.city;
-  $("#cBody").innerHTML = p.blocks.map(b => `<div class="blk"><h4>${esc(b.h)}</h4><div class="meta">${esc(b.meta)}</div><ul>${b.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
+  $("#cBody").innerHTML = p.blocks.map(b => `<div class="blk${b.client?" client":""}"><h4>${esc(b.h)}</h4>${b.role?`<div class="role">${esc(b.role)}</div>`:""}<div class="meta">${esc(b.meta)}</div>${b.li?.length?`<ul>${b.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`).join("")
     + (p.tags?.length ? `<div class="chips">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>` : "");
   $("#cBody").scrollTop = 0;
   const la = Math.abs(p.lat).toFixed(2)+"°"+(p.lat<0?"S":"N"), lo = Math.abs(p.lon).toFixed(2)+"°"+(p.lon<0?"O":"L");
@@ -684,7 +850,7 @@ function startTour(fromIdx=0){
 }
 function stepTour(){
   if (!tour.on) return;
-  select(tour.i % PINS.length);
+  const tp = PINS.map((p,i)=>p.tour?i:-1).filter(i=>i>=0); select(tp[tour.i % tp.length]);
   tour.t0 = performance.now();
   clearTimeout(tour.timer);
   tour.timer = setTimeout(() => { tour.i++; stepTour(); }, TOUR_MS);
@@ -695,7 +861,7 @@ function stopTour(){
   $("#tourBtn").classList.remove("on"); $("#tourTxt").textContent = "Tour";
   $("#prog").style.right = "100%";
 }
-$("#tourBtn").addEventListener("click", () => { if (tour.on) stopTour(); else startTour(state.sel>=0 ? (state.sel+1)%PINS.length : 0); });
+$("#tourBtn").addEventListener("click", () => { if (tour.on) stopTour(); else { const tp = PINS.map((p,i)=>p.tour?i:-1).filter(i=>i>=0); const k = tp.indexOf(state.sel); startTour(k>=0 ? k+1 : 0); } });
 
 /* ---------------- Loop ---------------- */
 const tmpV = new THREE.Vector3();
@@ -708,23 +874,36 @@ function project(i){
   tmpV.project(camera);
   return { x:(tmpV.x*.5+.5)*innerWidth, y:(-tmpV.y*.5+.5)*innerHeight, vis: depthOk, facing };
 }
+function projectV(v){
+  tmpV.copy(v).applyMatrix4(globe.matrixWorld);
+  const facing = tmpV.clone().normalize().dot(camera.position.clone().normalize());
+  const vis = tmpV.dot(camera.position) - 1.0 > 0.02;
+  tmpV.project(camera);
+  return { x:(tmpV.x*.5+.5)*innerWidth, y:(-tmpV.y*.5+.5)*innerHeight, vis, facing };
+}
 function layoutLabels(){
   const pts = PINS.map((p,i) => ({ i, ...project(i) }));
+  // quais clusters estão ativos (o mais externo vence)
+  const hidden = new Set(); const items = [];
+  for (const ce of clusterEls){
+    const on = state.dist > ce.c.showAbove && !ce.idx.some(i => hidden.has(i)) && !ce.idx.includes(state.sel);
+    if (on){ ce.idx.forEach(i => hidden.add(i)); items.push({ el:ce.el, cl:true, ...projectV(ce.pos), pri:2 }); }
+    else ce.el.classList.add("hide");
+  }
+  pts.forEach(p => { if (hidden.has(p.i)) labelEls[p.i].classList.add("hide"); else items.push({ el:labelEls[p.i], i:p.i, x:p.x, y:p.y, vis:p.vis, facing:p.facing,
+    pri: p.i===state.sel ? 3 : PINS[p.i].current ? 1.5 : PINS[p.i].hk ? -1 : 0 }); });
+  items.sort((a,b) => b.pri - a.pri);
   const placed = [];
-  // prioridade: selecionado, atual, depois ordem
-  const order = pts.slice().sort((a,b) => (b.i===state.sel)-(a.i===state.sel) || (PINS[b.i].current?1:0)-(PINS[a.i].current?1:0) || a.i-b.i);
-  for (const p of order){
-    const el = labelEls[p.i];
-    if (!p.vis || p.facing < 0.25){ el.classList.add("hide"); continue; }
+  for (const p of items){
+    const el = p.el;
+    if (!p.vis || p.facing < 0.25 || (p.i!==undefined && PINS[p.i].hk && state.dist > 2.3 && p.i!==state.sel)){ el.classList.add("hide"); continue; }
     const w = el.offsetWidth || 120, h = el.offsetHeight || 24;
-    // tenta lados: direita, esquerda, acima, abaixo
     const cands = [[12,-h/2],[-w-12,-h/2],[-w/2,-h-12],[-w/2,12]];
     let ok = null;
     for (const [ox,oy] of cands){
       const r = { x:p.x+ox, y:p.y+oy, w, h };
       if (r.x < 4 || r.x+w > innerWidth-4) continue;
-      if (!placed.some(q => r.x < q.x+q.w+4 && r.x+r.w+4 > q.x && r.y < q.y+q.h+3 && r.y+r.h+3 > q.y)
-          && !pts.some(o => o.i!==p.i && o.vis && o.x>r.x-3 && o.x<r.x+r.w+3 && o.y>r.y-3 && o.y<r.y+r.h+3)) { ok = r; break; }
+      if (!placed.some(q => r.x < q.x+q.w+4 && r.x+r.w+4 > q.x && r.y < q.y+q.h+3 && r.y+r.h+3 > q.y)) { ok = r; break; }
     }
     if (!ok){ el.classList.add("hide"); continue; }
     placed.push(ok);
@@ -755,7 +934,9 @@ function tick(){
   camera.position.set(0, 0, state.dist);
   camera.lookAt(0,0,0);
   halo.scale.setScalar(1.16);
-  if (earth.dotMat) earth.dotMat.uniforms.size.value = (innerHeight/2)/Math.tan(camera.fov*D2R/2);
+  const fpx = (innerHeight/2)/Math.tan(camera.fov*D2R/2);
+  if (earth.dotMat) { earth.dotMat.uniforms.size.value = fpx; earth.dotMat.uniforms.maxs.value = state.dist < 1.3 ? 4 : 5.5; }
+  if (earth.detail) { earth.detail.uniforms.size.value = fpx; earth.detail.uniforms.op.value = THREE.MathUtils.smoothstep(1.45 - state.dist, 0, 0.25); }
   // pinos: escala constante na tela
   const s = (state.dist - 1) * (isMobile()?0.0045:0.0058);
   pinObjs.forEach((g,i) => {
